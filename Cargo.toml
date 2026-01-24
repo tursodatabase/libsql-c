@@ -1,6 +1,6 @@
 [package]
 name = "libsql-c"
-version = "0.3.2"
+version = "0.3.5"
 edition = "2021"
 
 [lib]
@@ -8,14 +8,14 @@ name = "libsql"
 crate-type = ["cdylib", "staticlib"]
 
 [features]
-default = [ "encryption" ]
+default = ["encryption"]
 encryption = ["libsql/encryption"]
 
 [dependencies]
 lazy_static = "1.5.0"
-tokio = { version = "1.29.1", features = [ "rt-multi-thread" ] }
-libsql = "0.9.11"
-hyper-rustls = { version = "0.25", features = ["webpki-roots"]}
+tokio = { version = "1.29.1", features = ["rt-multi-thread"] }
+libsql = "0.9.29"
+hyper-rustls = { version = "0.25", features = ["webpki-roots"] }
 anyhow = "1.0.86"
 tracing-subscriber = { version = "0.3.18", features = ["env-filter", "json"] }
 tracing = "0.1.40"
@@ -25,7 +25,7 @@ libsql-c-macros = { path = "macros" }
 bindgen = "0.69.5"
 
 [profile.release]
-strip=true
+strip = true
 opt-level = "z"
 debug = "line-tables-only"
 codegen-units = 1

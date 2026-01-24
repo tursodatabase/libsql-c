@@ -690,7 +690,7 @@ pub extern "C" fn libsql_statement_execute(stmt: c::libsql_statement_t) -> c::li
             bail!("attempted to execute a null statement")
         }
 
-        let mut stmt = ManuallyDrop::new(unsafe { Box::from_raw(stmt.inner as *mut Statement) });
+        let stmt = ManuallyDrop::new(unsafe { Box::from_raw(stmt.inner as *mut Statement) });
 
         let params = stmt.params.clone();
 
@@ -721,7 +721,7 @@ pub extern "C" fn libsql_statement_query(stmt: c::libsql_statement_t) -> c::libs
             bail!("attempted to query a null statement")
         }
 
-        let mut stmt = ManuallyDrop::new(unsafe { Box::from_raw(stmt.inner as *mut Statement) });
+        let stmt = ManuallyDrop::new(unsafe { Box::from_raw(stmt.inner as *mut Statement) });
 
         let params = stmt.params.clone();
 
