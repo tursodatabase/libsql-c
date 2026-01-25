@@ -138,8 +138,8 @@ typedef struct {
     bool synced;
     /** Safety assert */
     bool disable_safety_assert;
-    /** Provide a namespace through a header. */
-    const char *namespace;
+    /** Provide a namespace_name through a header. */
+    const char *namespace_name;
 } libsql_database_desc_t;
 
 typedef struct {
