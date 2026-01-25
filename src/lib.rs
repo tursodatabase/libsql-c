@@ -326,10 +326,10 @@ pub extern "C" fn libsql_database_init(desc: c::libsql_database_desc_t) -> c::li
                 };
 
                 let namespace = desc
-                    .namespace
+                    .namespace_name
                     .is_null()
                     .not()
-                    .then(|| unsafe { CStr::from_ptr(desc.namespace) });
+                    .then(|| unsafe { CStr::from_ptr(desc.namespace_name) });
 
                 if let Some(ns) = namespace {
                     db = db.namespace(ns.to_str()?.to_string());
@@ -1360,7 +1360,7 @@ mod tests {
 
             let desc = libsql_database_desc_t {
                 url: url.as_ptr(),
-                namespace: namespace.as_ptr(),
+                namespace_name: namespace.as_ptr(),
                 ..Default::default()
             };
 
