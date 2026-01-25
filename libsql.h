@@ -5,6 +5,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct libsql_error_t libsql_error_t;
 
 typedef enum {
@@ -138,8 +142,8 @@ typedef struct {
     bool synced;
     /** Safety assert */
     bool disable_safety_assert;
-    /** Provide a namespace through a header. */
-    const char *namespace;
+    /** Provide a namespace_name through a header. */
+    const char *namespace_name;
 } libsql_database_desc_t;
 
 typedef struct {
@@ -247,5 +251,9 @@ void libsql_rows_deinit(libsql_rows_t self);
 void libsql_row_deinit(libsql_row_t self);
 /** Deallocate a slice */
 void libsql_slice_deinit(libsql_slice_t value);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* LIBSQL_H */

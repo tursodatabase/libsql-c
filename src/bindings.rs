@@ -447,8 +447,8 @@ pub struct libsql_database_desc_t {
     pub synced: bool,
     #[doc = " Safety assert"]
     pub disable_safety_assert: bool,
-    #[doc = " Provide a namespace through a header."]
-    pub namespace: *const ::std::os::raw::c_char,
+    #[doc = " Provide a namespace_name through a header."]
+    pub namespace_name: *const ::std::os::raw::c_char,
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
 const _: () = {
@@ -475,8 +475,8 @@ const _: () = {
         [::std::mem::offset_of!(libsql_database_desc_t, synced) - 46usize];
     ["Offset of field: libsql_database_desc_t::disable_safety_assert"]
         [::std::mem::offset_of!(libsql_database_desc_t, disable_safety_assert) - 47usize];
-    ["Offset of field: libsql_database_desc_t::namespace"]
-        [::std::mem::offset_of!(libsql_database_desc_t, namespace) - 48usize];
+    ["Offset of field: libsql_database_desc_t::namespace_name"]
+        [::std::mem::offset_of!(libsql_database_desc_t, namespace_name) - 48usize];
 };
 impl Default for libsql_database_desc_t {
     fn default() -> Self {
