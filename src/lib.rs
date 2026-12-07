@@ -316,11 +316,7 @@ pub extern "C" fn libsql_database_init(desc: c::libsql_database_desc_t) -> c::li
                 );
 
                 if desc.webpki {
-                    let connector = hyper_rustls::HttpsConnectorBuilder::new()
-                        .with_webpki_roots()
-                        .https_or_http()
-                        .enable_http1()
-                        .build();
+                    let connector = libsql::tls::HttpsConnector::with_webpki_roots();
 
                     db = db.connector(connector)
                 };
@@ -357,11 +353,7 @@ pub extern "C" fn libsql_database_init(desc: c::libsql_database_desc_t) -> c::li
                 );
 
                 let db = if desc.webpki {
-                    let connector = hyper_rustls::HttpsConnectorBuilder::new()
-                        .with_webpki_roots()
-                        .https_or_http()
-                        .enable_http1()
-                        .build();
+                    let connector = libsql::tls::HttpsConnector::with_webpki_roots();
 
                     db.connector(connector)
                 } else {
@@ -411,11 +403,7 @@ pub extern "C" fn libsql_database_init(desc: c::libsql_database_desc_t) -> c::li
                 };
 
                 let db = if desc.webpki {
-                    let connector = hyper_rustls::HttpsConnectorBuilder::new()
-                        .with_webpki_roots()
-                        .https_or_http()
-                        .enable_http1()
-                        .build();
+                    let connector = libsql::tls::HttpsConnector::with_webpki_roots();
 
                     db.connector(connector)
                 } else {
